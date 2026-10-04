@@ -7,7 +7,7 @@ import java.io.IOException;
 public class MonthlyTest {
 
     public static final String NICK = "0beroff";
-    public static final int ROUND = 194;
+    public static final int ROUND = 195;
     private static final String FILENAME = String.format("monthly_%s_round%d.html", NICK, ROUND);
 
     public static Monthly getMonthly() throws IOException {
