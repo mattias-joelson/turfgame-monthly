@@ -28,7 +28,7 @@ Enstation
 EnstaTower
 VanityField
 SägAhhhh
-Camelhills
+CamelHills
 Ungdomsvägen
 AncientTimes
 SveasKurva

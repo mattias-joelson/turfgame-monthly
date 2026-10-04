@@ -65,7 +65,7 @@ VulpesLagopus
 // 52
 ÖverlännäsKy
 Långstoppet
-Chainzone
+Chainzon
 
 //** Jämtland
 // Ragunda
