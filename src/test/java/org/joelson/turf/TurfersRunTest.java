@@ -1,7 +1,7 @@
 package org.joelson.turf;
 
 import org.joelson.turf.turfgame.apiv5.Zone;
-import org.joelson.turf.turfgame.apiv5.ZonesTest;
+import org.joelson.turf.turfgame.apiv5.ZonesUtil;
 import org.joelson.turf.turfgame.util.ZoneUtil;
 import org.joelson.turf.util.KMLWriter;
 import org.junit.jupiter.api.BeforeEach;
@@ -22,7 +22,7 @@ public class TurfersRunTest {
 
     public static Stream<String> getDandebetZones() throws IOException {
         Set<String> omitZones = Set.of("BlötaEneby", "Edsviken");
-        return ZonesTest.getDanderydAreaZones().stream()
+        return ZonesUtil.getDanderydAreaZones().stream()
                 .map(Zone::getName)
                 .filter(name -> !omitZones.contains(name))
                 .sorted(String::compareToIgnoreCase);
@@ -37,7 +37,7 @@ public class TurfersRunTest {
 
     @BeforeEach
     public void before() throws IOException {
-        zones = ZoneUtil.toNameMap(ZonesTest.getAllZones());
+        zones = ZoneUtil.toNameMap(ZonesUtil.getAllZones());
     }
 
     @Test

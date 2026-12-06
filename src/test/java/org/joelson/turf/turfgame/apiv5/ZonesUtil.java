@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-public class ZonesTest {
+public class ZonesUtil {
 
     private static final int STOCKHOLM_REGION_ID = 141;
 
@@ -27,7 +27,7 @@ public class ZonesTest {
     }
 
     public static Set<Zone> getDSSAreaZones() throws IOException {
-        return getStockholmRegionZones().stream().filter(ZonesTest::isDSSZone).collect(Collectors.toSet());
+        return getStockholmRegionZones().stream().filter(ZonesUtil::isDSSZone).collect(Collectors.toSet());
     }
 
     public static Set<Zone> getDanderydAreaZones() throws IOException {
@@ -36,14 +36,6 @@ public class ZonesTest {
 
     public static Set<Zone> getSolnaAreaZones() throws IOException {
         return getMunicipalityZones(SOLNA_KOMMUN_AREA_NAME);
-    }
-
-    public static Set<Zone> getSollentunadAreaZones() throws IOException {
-        return getMunicipalityZones(SOLLENTUNA_KOMMUN_AREA_NAME);
-    }
-
-    public static Set<Zone> getStockholmAreaZones() throws IOException {
-        return getMunicipalityZones(STOCKHOLMS_KOMMUN_AREA_NAME);
     }
 
     public static Set<Zone> getSundbybergAreaZones() throws IOException {

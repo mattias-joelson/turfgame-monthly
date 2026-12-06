@@ -1,10 +1,8 @@
-package org.joelson.turf.zundin;
+package org.joelson.turf.warded;
 
 import org.joelson.turf.turfgame.apiv5.Zone;
-import org.joelson.turf.turfgame.apiv5.ZonesTest;
+import org.joelson.turf.turfgame.apiv5.ZonesUtil;
 import org.joelson.turf.util.KMLWriter;
-import org.joelson.turf.warded.HeatmapTest;
-import org.joelson.turf.warded.TakenZoneTest;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -20,9 +18,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class MonthlyVisitTest {
 
-    private static final String OBEROFF = "Oberoff";
-    private static final int ROUND = 119;
-
     private static void visitMunicipalityTest(String municipality, String filename, Set<Zone> municipalityZones)
             throws IOException {
         visitMunicipalityTest(municipality, filename, municipalityZones, false);
@@ -31,9 +26,8 @@ public class MonthlyVisitTest {
     private static void visitMunicipalityTest(
             String municipality, String filename, Set<Zone> municipalityZones, boolean partitionUnvisited)
             throws IOException {
-        Monthly monthly = MonthlyTest.getMonthly();
 
-        Set<String> monthlyVisits = monthly.getZones().stream().map(MonthlyZone::getName).collect(Collectors.toSet());
+        Set<String> monthlyVisits = MonthlyCircleVisits.getPreviousCircleVisits().keySet();
 
         Set<Zone> visitedZones = municipalityZones.stream().filter(z -> monthlyVisits.contains(z.getName()))
                 .collect(Collectors.toSet());
@@ -87,37 +81,22 @@ public class MonthlyVisitTest {
 
     @Test
     public void visitDanderydTest() throws IOException {
-        visitMunicipalityTest("Danderyd", "danderyd_month.kml", ZonesTest.getDanderydAreaZones());
+        visitMunicipalityTest("Danderyd", "danderyd_month.kml", ZonesUtil.getDanderydAreaZones());
     }
 
     @Test
     public void visitSolnaTest() throws IOException {
-        visitMunicipalityTest("Solna", "solna_month.kml", ZonesTest.getSolnaAreaZones());
-    }
-
-    @Test
-    public void visitSollentunaTest() throws IOException {
-        visitMunicipalityTest("Sollentuna", "sollentuna_month.kml", ZonesTest.getSollentunadAreaZones());
-    }
-
-    @Test
-    public void visitStockholmTest() throws IOException {
-        visitMunicipalityTest("Stockholm", "stockholm_month.kml", ZonesTest.getStockholmAreaZones());
+        visitMunicipalityTest("Solna", "solna_month.kml", ZonesUtil.getSolnaAreaZones());
     }
 
     @Test
     public void visitSundbybergTest() throws IOException {
-        visitMunicipalityTest("Sundbyberg", "sundbyberg_month.kml", ZonesTest.getSundbybergAreaZones());
-    }
-
-    @Test
-    public void visitTabyTest() throws IOException {
-        visitMunicipalityTest("Täby", "taby_month.kml", ZonesTest.getTabyAreaZones());
+        visitMunicipalityTest("Sundbyberg", "sundbyberg_month.kml", ZonesUtil.getSundbybergAreaZones());
     }
 
     @Test
     public void combinedDSSVisitTest() throws IOException {
-        visitMunicipalityTest("DSS", "dss_month.kml", ZonesTest.getDSSAreaZones());
+        visitMunicipalityTest("DSS", "dss_month.kml", ZonesUtil.getDSSAreaZones());
     }
 
     @Test
@@ -126,36 +105,12 @@ public class MonthlyVisitTest {
     }
 
     @Test
-    public void combinedTrueCircleVisitTest() throws IOException {
-        visitMunicipalityTest("true_circle", "true_circle_month.kml", HeatmapTest.getKrausTorgTrueCircleZones(), true);
-    }
-
-    @Test
-    public void combinedFlippVisitTest() throws IOException {
-        visitMunicipalityTest("flipp", "flipp_month.kml", Flipp08MissionTest.getFlippZones(), true);
-    }
-
-    @Test
-    public void combinedCircleVisitHeatmapTest() throws IOException {
-        Set<Zone> circleZones = HeatmapTest.getKrausTorgCircleZones();
-        Map<String, Integer> takesZones = HeatmapTest.readTakenZones();
-        Map<String, Integer> monthlyVisits = MonthlyTest.getMonthly().getZones().stream().collect(
-                Collectors.toMap(MonthlyZone::getName, MonthlyZone::getVisits));
-
-        combinedCircleVisitHeatmap(circleZones, takesZones, monthlyVisits, "circle_combined_month.kml");
-    }
-
-    @Test
     public void combinedCircleWardedVisitHeatmapTest() throws IOException {
         Set<Zone> circleZones = HeatmapTest.getKrausTorgCircleZones();
         Map<String, Integer> takesZones = HeatmapTest.readTakenZones();
-        Map<String, Integer> monthlyVisits = HeatmapTest.calcRoundVisits(circleZones, takesZones);
-        combinedCircleVisitHeatmap(circleZones, takesZones, monthlyVisits, "circle_combined_visits_month.kml");
-    }
+        Map<String, Integer> monthlyVisits = MonthlyCircleVisits.calcRoundCircleVisits(circleZones);
+        String filename = "circle_combined_visits_month.kml";
 
-    private void combinedCircleVisitHeatmap(
-            Set<Zone> circleZones, Map<String, Integer> takesZones, Map<String, Integer> monthlyVisits, String filename)
-            throws IOException {
         List<CombinedVisitZone> untakenZones = new ArrayList<>();
         List<CombinedVisitZone> yellowZones = new ArrayList<>();
         List<CombinedVisitZone> orangeZones = new ArrayList<>();

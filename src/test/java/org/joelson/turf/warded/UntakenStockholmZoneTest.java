@@ -1,7 +1,7 @@
 package org.joelson.turf.warded;
 
 import org.joelson.turf.turfgame.apiv5.Zone;
-import org.joelson.turf.turfgame.apiv5.ZonesTest;
+import org.joelson.turf.turfgame.apiv5.ZonesUtil;
 import org.joelson.turf.util.KMLWriter;
 import org.junit.jupiter.api.Test;
 
@@ -15,7 +15,7 @@ public class UntakenStockholmZoneTest {
 
     @Test
     public void generateStockholmTakeMap() throws IOException {
-        List<Zone> stockholmZones = ZonesTest.getStockholmRegionZones();
+        List<Zone> stockholmZones = ZonesUtil.getStockholmRegionZones();
         Map<String, Integer> takenZones = TakenZoneTest.readTakenZones();
         List<Zone> untakenStockholmZones = stockholmZones.stream()
                 .filter(zone -> !takenZones.containsKey(zone.getName())).toList();
@@ -76,7 +76,7 @@ public class UntakenStockholmZoneTest {
 
     private void countMunicipalityZones(List<Zone> stockholmZones, Map<String, Integer> takenZones) {
         String[] stockholmMunicipalities =
-                new String[]{ "Solna kommun", "Sollentuna kommun", "Danderyds kommun", "Stockholms kommun",
+                new String[] { "Solna kommun", "Sollentuna kommun", "Danderyds kommun", "Stockholms kommun",
                         "Sundbybergs kommun", "Järfälla kommun", "Upplands Väsby kommun", "Täby kommun",
                         "Vaxholms kommun", "Lidingö kommun", "Nacka kommun", "Tyresö kommun", "Huddinge kommun",
                         "Ekerö kommun", "Sigtuna kommun", "Vallentuna kommun", "Österåkers kommun", "Värmdö kommun",

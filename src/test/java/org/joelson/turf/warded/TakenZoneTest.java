@@ -1,7 +1,7 @@
 package org.joelson.turf.warded;
 
 import org.joelson.turf.turfgame.apiv5.Zone;
-import org.joelson.turf.turfgame.apiv5.ZonesTest;
+import org.joelson.turf.turfgame.apiv5.ZonesUtil;
 import org.joelson.turf.turfgame.util.ZoneUtil;
 import org.joelson.turf.util.URLReaderTest;
 import org.junit.jupiter.api.Test;
@@ -25,10 +25,11 @@ public class TakenZoneTest {
 
     @Test
     public void takenStockholmPurpleTest() throws IOException {
-        List<Zone> stockholmAreaZones = ZonesTest.getStockholmRegionZones();
+        List<Zone> stockholmAreaZones = ZonesUtil.getStockholmRegionZones();
         Map<String, Integer> takenZones = readTakenZones();
         Zone origoZone = stockholmAreaZones.stream().filter(z -> z.getId() == HeatmapTest.KRAUSTORG_ZONE_ID).findAny()
-                .orElseThrow(() -> new IllegalArgumentException("Unknown zone with zoneId " + HeatmapTest.KRAUSTORG_ZONE_ID));
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "Unknown zone with zoneId " + HeatmapTest.KRAUSTORG_ZONE_ID));
         Set<Zone> purpleZones = stockholmAreaZones.stream()
                 .filter(z -> takenZones.getOrDefault(z.getName(), 0) >= PURPLE_TAKES)
                 .collect(Collectors.toSet());
@@ -47,7 +48,7 @@ public class TakenZoneTest {
 
     @Test
     public void verifyTakenZonesTest() throws IOException {
-        List<Zone> zones = ZonesTest.getAllZones();
+        List<Zone> zones = ZonesUtil.getAllZones();
         Map<String, Zone> zoneNameMap = zones.stream().collect(Collectors.toMap(Zone::getName, Function.identity()));
         Map<String, Integer> takenZones = TakenZoneTest.readTakenZones();
         Set<String> unknownZones = new HashSet<>();

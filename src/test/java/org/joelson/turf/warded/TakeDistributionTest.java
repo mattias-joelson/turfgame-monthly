@@ -2,7 +2,6 @@ package org.joelson.turf.warded;
 
 import org.joelson.turf.turfgame.apiv5.Zone;
 import org.joelson.turf.util.KMLWriter;
-import org.joelson.turf.zundin.MonthlyTest;
 import org.joelson.turf.zundin.MonthlyZone;
 import org.junit.jupiter.api.Test;
 
@@ -15,17 +14,18 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 public class TakeDistributionTest {
 
     private static final int PURPLE_LIMIT = 51;
 
-    private static void createDistributionMap(String filename, Set<Zone> zones, boolean printZones) throws IOException {
+    @Test
+    public void circleTakeDistributionTest() throws IOException {
+        String filename = "circle_distribution.kml";
+        Set<Zone> zones = HeatmapTest.getKrausTorgCircleZones();
         Map<String, Integer> visitNameMap = TakenZoneTest.readTakenZones();
-        Map<String, Integer> monthlyVisits = MonthlyTest.getMonthly().getZones().stream().collect(
-                Collectors.toMap(MonthlyZone::getName, MonthlyZone::getVisits));
-        createDistributionMap(filename, zones, printZones, visitNameMap, monthlyVisits);
+        Map<String, Integer> monthlyVisits = MonthlyCircleVisits.calcRoundCircleVisits(zones);
+        createDistributionMap(filename, zones, true, visitNameMap, monthlyVisits);
     }
 
     private static void createDistributionMap(
@@ -151,15 +151,10 @@ public class TakeDistributionTest {
     }
 
     @Test
-    public void circleTakeDistributionTest() throws IOException {
-        createDistributionMap("circle_distribution.kml", HeatmapTest.getKrausTorgCircleZones(), true);
-    }
-
-    @Test
     public void circleVisitTakeDistributionTest() throws IOException {
         Set<Zone> zones = HeatmapTest.getKrausTorgCircleZones();
         Map<String, Integer> visitNameMap = TakenZoneTest.readTakenZones();
-        Map<String, Integer> monthlyVisits = HeatmapTest.calcRoundVisits(zones, visitNameMap);
+        Map<String, Integer> monthlyVisits = MonthlyCircleVisits.calcRoundCircleVisits(zones);
         createDistributionMap("circle_visit_distribution.kml", zones, true, visitNameMap, monthlyVisits);
     }
 
